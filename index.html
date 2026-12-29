@@ -1,145 +1,260 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Curated Luxury Skincare Edit | Amazon USA Finds</title>
+  <title>The Luxury Skin Edit | Clinical Skincare Curation</title>
   <meta name="description" content="Curated clinical and luxury skincare favorites available on Amazon USA.">
-  <meta property="og:title" content="Curated Luxury Skincare Edit">
-  <meta property="og:description" content="Dermatologist-loved luxury skincare finds on Amazon USA.">
+
+  <!-- Favicon menggunakan logo monogram LS yang sudah diunggah ke GitHub -->
+  <link rel="icon" type="image/jpeg" href="1798553934779.jpg">
+  <link rel="apple-touch-icon" href="1798553934779.jpg">
+
+  <!-- Open Graph metadata agar preview saat link dibagikan tampil estetik -->
+  <meta property="og:title" content="The Luxury Skin Edit">
+  <meta property="og:description" content="Dermatologist-loved luxury skincare finds available on Amazon USA.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hartatto7-collab.github.io/luxskin/">
+  <meta property="og:image" content="https://hartatto7-collab.github.io/luxskin/1798553934779.jpg">
+
+  <!-- Tipografi Editorial Quiet Luxury: Cormorant Garamond + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
   <style>
+    /* =====================================================================
+       DESIGN TOKENS: Deep Forest Emerald & Champagne Gold (Quiet Luxury)
+       Serasi dengan latar matte hijau zamrud & foil emas pada logo LS
+       ===================================================================== */
     :root {
-      --bg: #F7F4EF;
-      --surface: #FFFFFF;
-      --surface-soft: #FBF9F6;
-      --text-main: #1F1D1A;
-      --text-muted: #6B655D;
-      --accent: #A98A62;
-      --accent-dark: #8C6E48;
-      --border: #E6DFD5;
-      --shadow: 0 10px 30px rgba(31, 29, 26, 0.05);
+      --bg-deep: #091E16;
+      --bg-mid: #0E2B20;
+      --surface: rgba(18, 47, 35, 0.88);
+      --surface-hover: rgba(23, 59, 44, 0.96);
+      --surface-soft: rgba(9, 30, 22, 0.55);
+
+      --text-main: #F6F1E7;
+      --text-muted: #C4CEC6;
+      --text-subtle: #96A79C;
+
+      --gold-light: #E7CE98;
+      --gold-main: #CFAF72;
+      --gold-dark: #AE8B4D;
+      --btn-text: #091E16;
+
+      --border: rgba(207, 175, 114, 0.24);
+      --border-strong: rgba(231, 206, 152, 0.58);
+      --shadow-card: 0 14px 36px rgba(3, 12, 8, 0.36);
+      --shadow-glow: 0 0 38px rgba(207, 175, 114, 0.14);
     }
 
+    /* Reset dasar & kotak ukuran konsisten */
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    /* Latar belakang hijau zamrud bertingkat dengan efek cahaya lembut di atas */
     body {
-      background-color: var(--bg);
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(28, 74, 55, 0.65) 0%, rgba(14, 43, 32, 0.35) 42%, rgba(9, 30, 22, 1) 82%),
+        radial-gradient(circle at 85% 95%, rgba(207, 175, 114, 0.08) 0%, transparent 45%);
+      background-attachment: fixed;
       color: var(--text-main);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      line-height: 1.5;
+      line-height: 1.55;
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 36px 18px 48px;
+      padding: 40px 18px 52px;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
+    /* Wadah utama ramah layar HP */
     .container {
       width: 100%;
       max-width: 460px;
-      animation: fadeIn 0.6s ease-out;
+      animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
+    /* =====================================================================
+       HEADER & LOGO MONOGRAM LS
+       ===================================================================== */
     .header {
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 32px;
     }
 
-    .monogram {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 16px;
+    /* Bingkai cincin ganda emas untuk logo gambar LS */
+    .logo-frame {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 20px;
+      padding: 4px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #2A2622, #463E36);
-      color: #F3E9DC;
+      background: linear-gradient(145deg, var(--gold-light), var(--gold-dark) 55%, rgba(207, 175, 114, 0.35));
+      box-shadow: 0 12px 28px rgba(3, 12, 8, 0.5), var(--shadow-glow);
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .brand-logo {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      background-color: var(--bg-mid);
+      /* Sedikit zoom agar bingkai tepi gambar tidak tampak memotong lingkaran */
+      transform: scale(1.01);
+    }
+
+    /* Cadangan monogram teks jika gambar gagal dimuat di jaringan lambat */
+    .monogram-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #143A2B, #0B231A);
+      color: var(--gold-light);
+      display: none;
+      align-items: center;
+      justify-content: center;
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 26px;
-      font-weight: 500;
-      letter-spacing: 1px;
-      border: 1px solid rgba(169, 138, 98, 0.45);
-      box-shadow: 0 6px 18px rgba(31, 29, 26, 0.12);
+      font-size: 38px;
+      font-weight: 600;
+      letter-spacing: 2px;
     }
 
     .eyebrow {
       font-size: 11px;
-      letter-spacing: 2.2px;
+      letter-spacing: 2.6px;
       text-transform: uppercase;
-      color: var(--accent-dark);
+      color: var(--gold-light);
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     h1 {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 32px;
+      font-size: 35px;
       font-weight: 600;
-      line-height: 1.15;
+      line-height: 1.12;
       color: var(--text-main);
+      letter-spacing: 0.3px;
       margin-bottom: 10px;
     }
 
     .subtitle {
       font-size: 14px;
       color: var(--text-muted);
-      max-width: 340px;
-      margin: 0 auto 14px;
-      font-weight: 400;
+      max-width: 345px;
+      margin: 0 auto 16px;
+      font-weight: 300;
     }
 
+    /* Lencana disclosure ringan di atas daftar produk */
     .disclosure-pill {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 11px;
-      color: var(--text-muted);
-      background-color: rgba(169, 138, 98, 0.1);
+      color: var(--gold-light);
+      background-color: rgba(207, 175, 114, 0.1);
       border: 1px solid var(--border);
-      padding: 4px 12px;
+      padding: 5px 14px;
       border-radius: 999px;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.4px;
     }
 
+    /* Garis aksen pemisah tipis bergaya majalah editorial */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 24px 0 26px;
+      opacity: 0.7;
+    }
+
+    .divider-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+    }
+
+    .divider-diamond {
+      width: 6px;
+      height: 6px;
+      background-color: var(--gold-light);
+      transform: rotate(45deg);
+    }
+
+    /* =====================================================================
+       DAFTAR KARTU PRODUK
+       ===================================================================== */
     .card-list {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      margin-bottom: 32px;
+      gap: 18px;
+      margin-bottom: 34px;
     }
 
     .card {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px 20px;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      border-radius: 20px;
+      padding: 22px 20px 20px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+      overflow: hidden;
+    }
+
+    /* Sorotan tipis keemasan di sisi atas kartu */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20px;
+      right: 20px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(231, 206, 152, 0.48), transparent);
+      pointer-events: none;
     }
 
     .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      box-shadow: 0 14px 34px rgba(31, 29, 26, 0.08);
+      transform: translateY(-3px);
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      box-shadow: 0 18px 42px rgba(3, 12, 8, 0.5), var(--shadow-glow);
     }
 
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       gap: 8px;
     }
 
@@ -148,107 +263,173 @@
       font-weight: 600;
       letter-spacing: 1.4px;
       text-transform: uppercase;
-      color: var(--accent-dark);
+      color: var(--gold-light);
       background-color: var(--surface-soft);
       border: 1px solid var(--border);
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
     }
 
     .step-num {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 18px;
+      font-size: 20px;
       font-style: italic;
-      color: var(--accent);
+      color: var(--gold-main);
       font-weight: 600;
+      letter-spacing: 0.5px;
     }
 
     .product-title {
       font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 24px;
+      font-size: 25px;
       font-weight: 600;
-      line-height: 1.2;
+      line-height: 1.18;
       color: var(--text-main);
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
 
     .product-desc {
       font-size: 13.5px;
       color: var(--text-muted);
-      margin-bottom: 18px;
-      line-height: 1.55;
+      margin-bottom: 19px;
+      line-height: 1.6;
+      font-weight: 300;
     }
 
+    /* Tombol CTA Champagne Gold dengan kontras tinggi terhadap latar hijau tua */
     .cta-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 9px;
       width: 100%;
       padding: 13px 18px;
-      background-color: var(--text-main);
-      color: #FFFFFF;
+      background: linear-gradient(135deg, #EAD4A2 0%, #CFAF72 52%, #BC9856 100%);
+      color: var(--btn-text);
       text-decoration: none;
       font-size: 13.5px;
-      font-weight: 500;
-      letter-spacing: 0.4px;
+      font-weight: 600;
+      letter-spacing: 0.35px;
       border-radius: 12px;
-      transition: background-color 0.2s ease, transform 0.15s ease;
+      border: 1px solid rgba(255, 245, 220, 0.35);
+      box-shadow: 0 6px 18px rgba(3, 12, 8, 0.35);
+      transition: filter 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
     }
 
     .cta-btn:hover {
-      background-color: var(--accent-dark);
+      filter: brightness(1.06);
+      box-shadow: 0 8px 22px rgba(207, 175, 114, 0.24);
+    }
+
+    .cta-btn:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 3px;
     }
 
     .cta-btn:active {
       transform: scale(0.985);
     }
 
-    .cta-btn span.arrow {
+    .cta-btn .arrow {
+      display: inline-block;
       transition: transform 0.2s ease;
+      font-size: 15px;
+      line-height: 1;
     }
 
-    .cta-btn:hover span.arrow {
-      transform: translateX(3px);
+    .cta-btn:hover .arrow {
+      transform: translateX(4px);
     }
 
+    /* =====================================================================
+       FOOTER & AFFILIATE DISCLOSURE WAJIB
+       ===================================================================== */
     .footer {
       border-top: 1px solid var(--border);
-      padding-top: 22px;
+      padding-top: 24px;
       text-align: center;
     }
 
     .legal-box {
       font-size: 11.5px;
       color: var(--text-muted);
-      line-height: 1.6;
+      line-height: 1.65;
       margin-bottom: 14px;
+      font-weight: 300;
     }
 
     .legal-box strong {
-      color: var(--text-main);
+      color: var(--gold-light);
       font-weight: 500;
     }
 
     .copyright {
       font-size: 11px;
-      color: #9A9287;
-      letter-spacing: 0.5px;
+      color: var(--text-subtle);
+      letter-spacing: 0.6px;
+    }
+
+    /* Menghormati preferensi aksesibilitas tanpa animasi berlebih */
+    @media (prefers-reduced-motion: reduce) {
+      .container {
+        animation: none;
+      }
+      .card,
+      .cta-btn,
+      .cta-btn .arrow {
+        transition: none;
+      }
+    }
+
+    /* Penyempurnaan layar HP yang sangat kecil */
+    @media (max-width: 360px) {
+      body {
+        padding: 30px 14px 40px;
+      }
+      h1 {
+        font-size: 30px;
+      }
+      .card {
+        padding: 18px 16px;
+      }
+      .product-title {
+        font-size: 22px;
+      }
     }
   </style>
 </head>
 <body>
   <main class="container">
+    <!-- HEADER: Logo Monogram LS & Identitas Kurator -->
     <header class="header">
-      <div class="monogram">LS</div>
-      <p class="eyebrow">Amazon USA Beauty Edit</p>
-      <h1>Luxury Skincare Favorites</h1>
-      <p class="subtitle">Streamlined, dermatologist-loved formulas curated for elevated daily routines.</p>
+      <div class="logo-frame">
+        <img
+          id="brandLogo"
+          src="1798553934779.jpg"
+          alt="The Luxury Skin Edit Monogram"
+          class="brand-logo"
+          width="104"
+          height="104"
+        >
+        <div id="logoFallback" class="monogram-fallback" aria-hidden="true">LS</div>
+      </div>
+
+      <p class="eyebrow">Clinical Skincare Curation</p>
+      <h1>The Luxury Skin Edit</h1>
+      <p class="subtitle">Streamlined, dermatologist-loved formulas curated for elevated daily routines on Amazon USA.</p>
       <span class="disclosure-pill">#ad &bull; Curated Affiliate Links</span>
     </header>
 
+    <div class="divider" aria-hidden="true">
+      <span class="divider-line"></span>
+      <span class="divider-diamond"></span>
+      <span class="divider-line"></span>
+    </div>
+
+    <!-- DAFTAR PRODUK KURASI -->
     <section class="card-list" aria-label="Curated Skincare Products">
 
+      <!-- Produk 01 -->
       <article class="card">
         <div class="card-top">
           <span class="tag">Dual-Chamber &bull; 40+ Favorite</span>
@@ -256,14 +437,15 @@
         </div>
         <h2 class="product-title">SkinMedica TNS Advanced+ Serum</h2>
         <p class="product-desc">
-          Two separate chambers of growth factors and peptides stay fresh until pumped—blending into a weightless, velvety-matte finish for firmer-looking skin.
+          Two separate chambers of growth factors and peptides stay fresh until pumped&mdash;blending into a weightless, velvety-matte finish for firmer-looking skin.
         </p>
         <a class="cta-btn" href="https://link.amazon/B0ce0lqhS" target="_blank" rel="noopener noreferrer sponsored">
           <span>Check Current Listing on Amazon</span>
-          <span class="arrow">&rarr;</span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
         </a>
       </article>
 
+      <!-- Produk 02 -->
       <article class="card">
         <div class="card-top">
           <span class="tag">Deep Hydration &bull; 1,000+ Reviews</span>
@@ -275,10 +457,11 @@
         </p>
         <a class="cta-btn" href="https://link.amazon/B0fDd7tIi" target="_blank" rel="noopener noreferrer sponsored">
           <span>Check Current Listing on Amazon</span>
-          <span class="arrow">&rarr;</span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
         </a>
       </article>
 
+      <!-- Produk 03 -->
       <article class="card">
         <div class="card-top">
           <span class="tag">30% THD Vitamin C &bull; Silky Lotion</span>
@@ -286,22 +469,61 @@
         </div>
         <h2 class="product-title">Revision Skincare C+ Correcting Complex 30%</h2>
         <p class="product-desc">
-          Stabilized clinical Vitamin C in an opaque airless pump—feels like a refined lightweight lotion rather than watery liquid, layering effortlessly under SPF.
+          Stabilized clinical Vitamin C in an opaque airless pump&mdash;feels like a refined lightweight lotion rather than watery liquid, layering effortlessly under SPF.
         </p>
         <a class="cta-btn" href="https://link.amazon/B0djLwWc3" target="_blank" rel="noopener noreferrer sponsored">
           <span>Check Current Listing on Amazon</span>
-          <span class="arrow">&rarr;</span>
+          <span class="arrow" aria-hidden="true">&rarr;</span>
         </a>
       </article>
 
     </section>
 
+    <!-- FOOTER: Pernyataan Afiliasi Wajib Amazon Associates -->
     <footer class="footer">
       <p class="legal-box">
         <strong>Affiliate Disclosure:</strong> As an Amazon Associate, I earn from qualifying purchases. Clicking the links above takes you directly to Amazon.com at no additional cost to you. Product availability and pricing are subject to change on Amazon.
       </p>
-      <p class="copyright">&copy; 2026 Luxury Skincare Edit. All rights reserved.</p>
+      <p class="copyright">&copy; <span id="currentYear">2026</span> The Luxury Skin Edit. All rights reserved.</p>
     </footer>
   </main>
+
+  <script>
+    /**
+     * Inisialisasi ringan untuk menangani fallback logo jika gambar gagal dimuat
+     * serta memastikan tahun hak cipta selalu diperbarui secara otomatis.
+     */
+    (function initPageEnhancements() {
+      try {
+        const logoImg = document.getElementById('brandLogo');
+        const fallbackEl = document.getElementById('logoFallback');
+
+        // Jika file gambar gagal diakses, otomatis tampilkan monogram teks "LS"
+        if (logoImg && fallbackEl) {
+          const activateFallback = function () {
+            logoImg.style.display = 'none';
+            fallbackEl.style.display = 'flex';
+          };
+
+          logoImg.addEventListener('error', activateFallback);
+
+          // Menangani kondisi gambar sudah selesai gagal sebelum listener terpasang
+          if (logoImg.complete && logoImg.naturalWidth === 0) {
+            activateFallback();
+          }
+        }
+
+        // Perbarui tahun copyright secara otomatis
+        const yearEl = document.getElementById('currentYear');
+        if (yearEl) {
+          yearEl.textContent = String(new Date().getFullYear());
+        }
+      } catch (err) {
+        // Mengabaikan error DOM ringan agar tampilan dan link produk tetap berfungsi normal
+        console.warn('Enhancement skipped:', err);
+      }
+    })();
+  </script>
 </body>
 </html>
+```
