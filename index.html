@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curated Luxury Skincare Edit | Amazon USA Finds</title>
+  <meta name="description" content="Curated clinical and luxury skincare favorites available on Amazon USA.">
+  <meta property="og:title" content="Curated Luxury Skincare Edit">
+  <meta property="og:description" content="Dermatologist-loved luxury skincare finds on Amazon USA.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F4EF;
+      --surface: #FFFFFF;
+      --surface-soft: #FBF9F6;
+      --text-main: #1F1D1A;
+      --text-muted: #6B655D;
+      --accent: #A98A62;
+      --accent-dark: #8C6E48;
+      --border: #E6DFD5;
+      --shadow: 0 10px 30px rgba(31, 29, 26, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 36px 18px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .monogram {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2A2622, #463E36);
+      color: #F3E9DC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      border: 1px solid rgba(169, 138, 98, 0.45);
+      box-shadow: 0 6px 18px rgba(31, 29, 26, 0.12);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 340px;
+      margin: 0 auto 14px;
+      font-weight: 400;
+    }
+
+    .disclosure-pill {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--text-muted);
+      background-color: rgba(169, 138, 98, 0.1);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
+
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 34px rgba(31, 29, 26, 0.08);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .product-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .product-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      background-color: var(--text-main);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      border-radius: 12px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      background-color: var(--accent-dark);
+    }
+
+    .cta-btn:active {
+      transform: scale(0.985);
+    }
+
+    .cta-btn span.arrow {
+      transition: transform 0.2s ease;
+    }
+
+    .cta-btn:hover span.arrow {
+      transform: translateX(3px);
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      text-align: center;
+    }
+
+    .legal-box {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .legal-box strong {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .copyright {
+      font-size: 11px;
+      color: #9A9287;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="monogram">LS</div>
+      <p class="eyebrow">Amazon USA Beauty Edit</p>
+      <h1>Luxury Skincare Favorites</h1>
+      <p class="subtitle">Streamlined, dermatologist-loved formulas curated for elevated daily routines.</p>
+      <span class="disclosure-pill">#ad &bull; Curated Affiliate Links</span>
+    </header>
+
+    <section class="card-list" aria-label="Curated Skincare Products">
+
+      <article class="card">
+        <div class="card-top">
+          <span class="tag">Dual-Chamber &bull; 40+ Favorite</span>
+          <span class="step-num">01</span>
+        </div>
+        <h2 class="product-title">SkinMedica TNS Advanced+ Serum</h2>
+        <p class="product-desc">
+          Two separate chambers of growth factors and peptides stay fresh until pumped—blending into a weightless, velvety-matte finish for firmer-looking skin.
+        </p>
+        <a class="cta-btn" href="https://link.amazon/B0ce0lqhS" target="_blank" rel="noopener noreferrer sponsored">
+          <span>Check Current Listing on Amazon</span>
+          <span class="arrow">&rarr;</span>
+        </a>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="tag">Deep Hydration &bull; 1,000+ Reviews</span>
+          <span class="step-num">02</span>
+        </div>
+        <h2 class="product-title">PCA SKIN Hyaluronic Acid Boosting Serum</h2>
+        <p class="product-desc">
+          Triple-action hyaluronic acid paired with niacinamide and ceramides to deliver smooth, plumping hydration without stickiness or pilling under makeup.
+        </p>
+        <a class="cta-btn" href="https://link.amazon/B0fDd7tIi" target="_blank" rel="noopener noreferrer sponsored">
+          <span>Check Current Listing on Amazon</span>
+          <span class="arrow">&rarr;</span>
+        </a>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <span class="tag">30% THD Vitamin C &bull; Silky Lotion</span>
+          <span class="step-num">03</span>
+        </div>
+        <h2 class="product-title">Revision Skincare C+ Correcting Complex 30%</h2>
+        <p class="product-desc">
+          Stabilized clinical Vitamin C in an opaque airless pump—feels like a refined lightweight lotion rather than watery liquid, layering effortlessly under SPF.
+        </p>
+        <a class="cta-btn" href="https://link.amazon/B0djLwWc3" target="_blank" rel="noopener noreferrer sponsored">
+          <span>Check Current Listing on Amazon</span>
+          <span class="arrow">&rarr;</span>
+        </a>
+      </article>
+
+    </section>
+
+    <footer class="footer">
+      <p class="legal-box">
+        <strong>Affiliate Disclosure:</strong> As an Amazon Associate, I earn from qualifying purchases. Clicking the links above takes you directly to Amazon.com at no additional cost to you. Product availability and pricing are subject to change on Amazon.
+      </p>
+      <p class="copyright">&copy; 2026 Luxury Skincare Edit. All rights reserved.</p>
+    </footer>
+  </main>
+</body>
+</html>
